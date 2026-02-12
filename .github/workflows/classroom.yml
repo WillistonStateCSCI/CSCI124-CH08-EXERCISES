@@ -55,11 +55,46 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 2
+    - name: CH08PE04 Test
+      id: ch08pe04-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH08PE04 Test
+        setup-command: g++ CH08PE04.cpp -o test
+        command: "./test"
+        input: ''
+        expected-output: "   Range       # of Students  \n  0 -  24              1
+          \ \n 25 -  49              2  \n 50 -  74              0  \n 75 -  99              6
+          \ \n100 - 124              1  \n125 - 149              3  \n150 - 174              5
+          \ \n175 - 200              8  "
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH08PE06 Test
+      id: ch08pe06-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH08PE06 Test
+        setup-command: g++ CH08PE06.cpp -o test
+        command: "./test"
+        input: ''
+        expected-output: |-
+          Processing Data
+          Key: TTFTFTTTFTFTFFTTFTTF
+          ABC54102 T FTFTFTTTFTTFTTF TF  27  D
+          DEF56278 TTFTFTTTFTFTFFTTFTTF  40  A
+          ABC42366 TTFTFTTTFTFTFFTTF     34  B
+          ABC42586 TTTTFTTT TFTFFFTF     26  D
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         CH08PE02-TEST-1_RESULTS: "${{steps.ch08pe02-test-1.outputs.result}}"
         CH08PE02-TEST-2_RESULTS: "${{steps.ch08pe02-test-2.outputs.result}}"
         CH08PE02-TEST-3_RESULTS: "${{steps.ch08pe02-test-3.outputs.result}}"
+        CH08PE04-TEST_RESULTS: "${{steps.ch08pe04-test.outputs.result}}"
+        CH08PE06-TEST_RESULTS: "${{steps.ch08pe06-test.outputs.result}}"
       with:
-        runners: ch08pe02-test-1,ch08pe02-test-2,ch08pe02-test-3
+        runners: ch08pe02-test-1,ch08pe02-test-2,ch08pe02-test-3,ch08pe04-test,ch08pe06-test
